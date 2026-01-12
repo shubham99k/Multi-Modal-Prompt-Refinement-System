@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Refinement System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Prompt Refinement System</h1>
+            <p class="subtitle">Transform your ideas into structured, refined prompts</p>
+        </header>
+
+        <main>
+            <form id="refineForm" class="refine-form">
+                <div class="form-section">
+                    <label for="textInput" class="section-label">
+                        <span class="label-icon">✍️</span>
+                        Text Input
+                    </label>
+                    <textarea 
+                        id="textInput" 
+                        name="text" 
+                        placeholder="Enter your prompt here... (e.g., 'I need to create a user authentication system...')"
+                        rows="6"
+                    ></textarea>
+                    <span class="help-text">Describe your product or system design requirement</span>
+                </div>
+
+                <div class="form-section">
+                    <label class="section-label">
+                        <span class="label-icon">📎</span>
+                        File Upload (Optional)
+                    </label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <input 
+                            type="file" 
+                            id="fileInput" 
+                            name="files" 
+                            multiple 
+                            accept=".pdf,.docx,.jpg,.jpeg,.png,.gif,.webp"
+                            hidden
+                        >
+                        <div class="upload-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop
+                            </p>
+                            <p class="upload-hint">PDF, DOCX, Images (PNG, JPG, GIF, WEBP) - Max 10MB per file, up to 5 files</p>
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Refine Prompt</span>
+                    <span class="btn-spinner" id="spinner"></span>
+                </button>
+            </form>
+
+            <div id="resultContainer" class="result-container hidden">
+                <div class="result-header">
+                    <h2>Refined Prompt</h2>
+                    <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy JSON
+                    </button>
+                </div>
+                <div id="resultContent" class="result-content"></div>
+            </div>
+
+            <div id="errorContainer" class="error-container hidden">
+                <div class="error-icon">⚠️</div>
+                <div class="error-content">
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Multi-Modal Prompt Refinement System v1.0.0</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
